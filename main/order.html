@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemesanan Online - Caffe Waria</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/order.css" />
+  <style>
+  
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">
+    <i class="fas fa-coffee"></i>
+    Caffe Waria
+  </div>
+  <div class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="nav-links">
+    <a href="kel14.html#makanan">Makanan</a>
+    <a href="kel14.html#minuman">Minuman</a>
+    <a href="order.html" class="active">Pesan Online</a>
+    <a href="kontak.html">Kontak & Feedback</a>
+  </div>
+</nav>
+
+<!-- Notifikasi untuk pesan -->
+<div id="notification" class="notification"></div>
+
+<!-- Loading indicator -->
+<div id="loading" class="loading">
+  <div class="loading-spinner"></div>
+</div>
+
+<main class="container fade-in">
+  <h2>🍽️ Pemesanan Online</h2>
+  <p class="welcome">Halo <span id="namaUser"></span>, silakan lakukan pemesanan!</p>
+
+  <form id="formPesanan" class="order-form">
+    
+    <div class="menu-section">
+      <h3><i class="fas fa-utensils"></i> Menu Makanan</h3>
+      
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <div class="menu-name">French Fries</div>
+          <div class="menu-price">Rp 90.000</div>
+        </div>
+        <div class="menu-controls">
+          <div class="quantity-controls">
+            <button type="button" class="quantity-btn" onclick="decreaseQuantity('french-fries')">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" id="french-fries" min="0" max="15" value="0" class="quantity-input" onchange="updateCart()">
+            <button type="button" class="quantity-btn" onclick="increaseQuantity('french-fries')">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="item-subtotal">Rp 0</div>
+        </div>
+      </div>
+      
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <div class="menu-name">Chicken Karage</div>
+          <div class="menu-price">Rp 75.000</div>
+        </div>
+        <div class="menu-controls">
+          <div class="quantity-controls">
+            <button type="button" class="quantity-btn" onclick="decreaseQuantity('chicken-karage')">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" id="chicken-karage" min="0" max="15" value="0" class="quantity-input" onchange="updateCart()">
+            <button type="button" class="quantity-btn" onclick="increaseQuantity('chicken-karage')">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="item-subtotal">Rp 0</div>
+        </div>
+      </div>
+      
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <div class="menu-name">Chicken Katsu</div>
+          <div class="menu-price">Rp 150.000</div>
+        </div>
+        <div class="menu-controls">
+          <div class="quantity-controls">
+            <button type="button" class="quantity-btn" onclick="decreaseQuantity('chicken-katsu')">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" id="chicken-katsu" min="0" max="15" value="0" class="quantity-input" onchange="updateCart()">
+            <button type="button" class="quantity-btn" onclick="increaseQuantity('chicken-katsu')">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="item-subtotal">Rp 0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <h3><i class="fas fa-coffee"></i> Menu Minuman</h3>
+      
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <div class="menu-name">Latte</div>
+          <div class="menu-price">Rp 35.000</div>
+        </div>
+        <div class="menu-controls">
+          <div class="quantity-controls">
+            <button type="button" class="quantity-btn" onclick="decreaseQuantity('latte')">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" id="latte" min="0" max="15" value="0" class="quantity-input" onchange="updateCart()">
+            <button type="button" class="quantity-btn" onclick="increaseQuantity('latte')">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="item-subtotal">Rp 0</div>
+        </div>
+      </div>
+      
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <div class="menu-name">Cappuccino</div>
+          <div class="menu-price">Rp 40.000</div>
+        </div>
+        <div class="menu-controls">
+          <div class="quantity-controls">
+            <button type="button" class="quantity-btn" onclick="decreaseQuantity('cappuccino')">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" id="cappuccino" min="0" max="15" value="0" class="quantity-input" onchange="updateCart()">
+            <button type="button" class="quantity-btn" onclick="increaseQuantity('cappuccino')">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="item-subtotal">Rp 0</div>
+        </div>
+      </div>
+      
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <div class="menu-name">Milkshake</div>
+          <div class="menu-price">Rp 30.000</div>
+        </div>
+        <div class="menu-controls">
+          <div class="quantity-controls">
+            <button type="button" class="quantity-btn" onclick="decreaseQuantity('milkshake')">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" id="milkshake" min="0" max="15" value="0" class="quantity-input" onchange="updateCart()">
+            <button type="button" class="quantity-btn" onclick="increaseQuantity('milkshake')">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="item-subtotal">Rp 0</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+      <h3><i class="fas fa-shopping-cart"></i> Rincian Pembelanjaan</h3>
+      <div class="cart-items" id="cart-items">
+        <div class="cart-empty">Keranjang belanja Anda kosong</div>
+      </div>
+      <div class="cart-total">
+        <div>Total:</div>
+        <div class="cart-total-price" id="cart-total">Rp 0</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-group">
+        <label>Catatan Tambahan:</label>
+        <textarea id="catatan" placeholder="Tinggi/pedas/sesuai selera..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Metode Pembayaran:</label>
+        <select id="pembayaran">
+          <option value="qris">QRIS</option>
+          <option value="cod">Bayar di Tempat (COD)</option>
+        </select>
+      </div>
+
+      <div id="qrisBox" class="qris-box">
+          <h3>Scan QRIS</h3>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg"
+              alt="QRIS" class="qris-img">
+          <p class="qris-note">Tunjukkan bukti pembayaran setelah selesai.</p>
+      </div>
+
+      <button type="button" class="submit-btn" onclick="kirimPesanan()">
+        <i class="fas fa-paper-plane"></i> Kirim Pesanan
+      </button>
+    </div>
+  </form>
+</main>
+
+<footer>
+  <p>© 2025 Caffe Waria</p>
+</footer>
+
+<script>
+    // Data menu
+    const menuData = {
+      'french-fries': { name: 'French Fries', price: 90000, category: 'makanan' },
+      'chicken-karage': { name: 'Chicken Karage', price: 75000, category: 'makanan' },
+      'chicken-katsu': { name: 'Chicken Katsu', price: 150000, category: 'makanan' },
+      'latte': { name: 'Latte', price: 35000, category: 'minuman' },
+      'cappuccino': { name: 'Cappuccino', price: 40000, category: 'minuman' },
+      'milkshake': { name: 'Milkshake', price: 30000, category: 'minuman' }
+    };
+    
+    // Ambil nama user dari localStorage
+    document.getElementById("namaUser").textContent =
+        localStorage.getItem("namaPengguna") || "Pengunjung";
+
+    // Menampilkan QRIS hanya jika dipilih
+    const pembayaranSelect = document.getElementById("pembayaran");
+    const qrisBox = document.getElementById("qrisBox");
+
+    pembayaranSelect.addEventListener("change", function () {
+        qrisBox.style.display =
+            this.value === "qris" ? "block" : "none";
+    });
+
+    // Inisialisasi tampilan QRIS saat halaman dimuat
+    if (pembayaranSelect.value !== 'qris') {
+        qrisBox.style.display = 'none';
+    }
+
+    // Fungsi untuk menampilkan notifikasi
+    function showNotification(message, isError = false) {
+        const notification = document.getElementById('notification');
+        notification.textContent = message;
+        notification.className = isError ? 'notification error show' : 'notification show';
+        
+        setTimeout(() => {
+            notification.className = 'notification';
+        }, 5000);
+    }
+
+    // Fungsi untuk menampilkan/menyembunyikan loading
+    function toggleLoading(show) {
+        document.getElementById('loading').style.display = show ? 'flex' : 'none';
+    }
+
+    // Fungsi untuk menyimpan pesanan ke localStorage
+    function saveOrderToLocalStorage(orderData) {
+        const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+        orders.push({
+            ...orderData,
+            timestamp: new Date().toISOString()
+        });
+        localStorage.setItem('orders', JSON.stringify(orders));
+    }
+
+    // Fungsi untuk menambah quantity
+    function increaseQuantity(itemId) {
+        const input = document.getElementById(itemId);
+        const currentValue = parseInt(input.value) || 0;
+        const maxValue = parseInt(input.getAttribute('max')) || 15;
+        
+        if (currentValue < maxValue) {
+            input.value = currentValue + 1;
+            updateCart();
+        }
+    }
+
+    // Fungsi untuk mengurangi quantity
+    function decreaseQuantity(itemId) {
+        const input = document.getElementById(itemId);
+        const currentValue = parseInt(input.value) || 0;
+        
+        if (currentValue > 0) {
+            input.value = currentValue - 1;
+            updateCart();
+        }
+    }
+
+    // Fungsi untuk menghitung total harga
+    function hitungTotal() {
+        let total = 0;
+        
+        Object.keys(menuData).forEach(itemId => {
+            const jumlah = parseInt(document.getElementById(itemId).value) || 0;
+            total += menuData[itemId].price * jumlah;
+        });
+        
+        return total;
+    }
+
+    // Fungsi untuk update keranjang belanja
+    function updateCart() {
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        
+        // Kosongkan keranjang
+        cartItems.innerHTML = '';
+        
+        let total = 0;
+        let hasItems = false;
+        
+        // Tambahkan item ke keranjang
+        Object.keys(menuData).forEach(itemId => {
+            const jumlah = parseInt(document.getElementById(itemId).value) || 0;
+            
+            if (jumlah > 0) {
+                hasItems = true;
+                const item = menuData[itemId];
+                const subtotal = item.price * jumlah;
+                total += subtotal;
+                
+                // Update subtotal di menu
+                const menuElement = document.getElementById(itemId).closest('.menu-item');
+                const subtotalElement = menuElement.querySelector('.item-subtotal');
+                subtotalElement.textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+                
+                // Tambahkan item ke keranjang
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-name">${item.name} (${jumlah}x)</div>
+                    <div class="cart-item-price">Rp ${subtotal.toLocaleString('id-ID')}</div>
+                `;
+                cartItems.appendChild(cartItem);
+            } else {
+                // Reset subtotal jika quantity = 0
+                const menuElement = document.getElementById(itemId).closest('.menu-item');
+                const subtotalElement = menuElement.querySelector('.item-subtotal');
+                subtotalElement.textContent = 'Rp 0';
+            }
+        });
+        
+        // Tampilkan pesan jika keranjang kosong
+        if (!hasItems) {
+            cartItems.innerHTML = '<div class="cart-empty">Keranjang belanja Anda kosong</div>';
+        }
+        
+        // Update total
+        cartTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+    }
+
+    // Inisialisasi keranjang saat halaman dimuat
+    updateCart();
+
+    function kirimPesanan() {
+        // Ambil data makanan
+        const frenchFries = parseInt(document.getElementById("french-fries").value) || 0;
+        const chickenKarage = parseInt(document.getElementById("chicken-karage").value) || 0;
+        const chickenKatsu = parseInt(document.getElementById("chicken-katsu").value) || 0;
+        
+        // Ambil data minuman
+        const latte = parseInt(document.getElementById("latte").value) || 0;
+        const cappuccino = parseInt(document.getElementById("cappuccino").value) || 0;
+        const milkshake = parseInt(document.getElementById("milkshake").value) || 0;
+        
+        let catatan = document.getElementById("catatan").value;
+        let bayar = document.getElementById("pembayaran").value;
+        let nama = localStorage.getItem("namaPengguna") || "Pengunjung";
+
+        // Validasi input
+        if (frenchFries === 0 && chickenKarage === 0 && chickenKatsu === 0 && 
+            latte === 0 && cappuccino === 0 && milkshake === 0) {
+            showNotification("Silakan pilih minimal 1 menu.", true);
+            return;
+        }
+
+        // Tampilkan loading
+        toggleLoading(true);
+
+        // Simpan data pesanan
+        const orderData = {
+            nama: nama,
+            makanan: {
+                "French Fries": { jumlah: frenchFries, harga: 90000 },
+                "Chicken Karage": { jumlah: chickenKarage, harga: 75000 },
+                "Chicken Katsu": { jumlah: chickenKatsu, harga: 150000 }
+            },
+            minuman: {
+                "Latte": { jumlah: latte, harga: 35000 },
+                "Cappuccino": { jumlah: cappuccino, harga: 40000 },
+                "Milkshake": { jumlah: milkshake, harga: 30000 }
+            },
+            catatan: catatan,
+            pembayaran: bayar,
+            total: hitungTotal()
+        };
+
+        // Simpan ke localStorage sebagai backup
+        saveOrderToLocalStorage(orderData);
+
+        // --- Persiapan Pesan Email (mailto:) ---
+        // Ganti 'alamat_email_anda@example.com' dengan email Caffe Waria yang valid
+        const targetEmail = 'mdhafinfebrian@gmail.com';
+        const subject = encodeURIComponent(`PESANAN ONLINE BARU: Dari ${nama} - ${new Date().toLocaleString('id-ID')}`);
+
+        let bodyText = `Halo Tim Caffe Waria,\n\nAnda menerima pesanan baru dari pelanggan:\n\n`;
+        bodyText += `========================================\n`;
+        bodyText += `DETAIL PEMESAN\n`;
+        bodyText += `========================================\n`;
+        bodyText += `Nama Pemesan: ${nama}\n`;
+        bodyText += `Tanggal: ${new Date().toLocaleString('id-ID')}\n\n`;
+        
+        bodyText += `PESANAN MAKANAN:\n`;
+        bodyText += `----------------------------------------\n`;
+        if (frenchFries > 0) {
+            bodyText += `French Fries: ${frenchFries} x Rp 90.000 = Rp ${(frenchFries * 90000).toLocaleString('id-ID')}\n`;
+        }
+        if (chickenKarage > 0) {
+            bodyText += `Chicken Karage: ${chickenKarage} x Rp 75.000 = Rp ${(chickenKarage * 75000).toLocaleString('id-ID')}\n`;
+        }
+        if (chickenKatsu > 0) {
+            bodyText += `Chicken Katsu: ${chickenKatsu} x Rp 150.000 = Rp ${(chickenKatsu * 150000).toLocaleString('id-ID')}\n`;
+        }
+        
+        bodyText += `\nPESANAN MINUMAN:\n`;
+        bodyText += `----------------------------------------\n`;
+        if (latte > 0) {
+            bodyText += `Latte: ${latte} x Rp 35.000 = Rp ${(latte * 35000).toLocaleString('id-ID')}\n`;
+        }
+        if (cappuccino > 0) {
+            bodyText += `Cappuccino: ${cappuccino} x Rp 40.000 = Rp ${(cappuccino * 40000).toLocaleString('id-ID')}\n`;
+        }
+        if (milkshake > 0) {
+            bodyText += `Milkshake: ${milkshake} x Rp 30.000 = Rp ${(milkshake * 30000).toLocaleString('id-ID')}\n`;
+        }
+        
+        bodyText += `\nTOTAL PEMBAYARAN: Rp ${hitungTotal().toLocaleString('id-ID')}\n`;
+        bodyText += `Metode Pembayaran: ${bayar.toUpperCase()}\n\n`;
+        
+        if (catatan) {
+            bodyText += `CATATAN TAMBAHAN:\n`;
+            bodyText += `----------------------------------------\n`;
+            bodyText += `${catatan}\n\n`;
+        }
+        
+        bodyText += `========================================\n`;
+        bodyText += `Mohon segera konfirmasi pesanan ini kepada pelanggan.\n`;
+        bodyText += `Terima kasih!`;
+
+        // Mengubah body email menjadi format URL-encoded
+        const encodedBody = encodeURIComponent(bodyText);
+        
+        // Membuat tautan Mailto
+        const mailtoURL = `mailto:${targetEmail}?subject=${subject}&body=${encodedBody}`;
+
+        // Sembunyikan loading
+        setTimeout(() => {
+            toggleLoading(false);
+            
+            // Memberikan notifikasi dan mengarahkan ke klien email
+            showNotification(`Pesanan Anda sedang diproses. Klik OK untuk membuka aplikasi email dan mengirim pesanan ke Caffe Waria. Terima kasih ${nama}! 😊`);
+            
+            // Tambahkan delay untuk memberi waktu membaca notifikasi
+            setTimeout(() => {
+                window.location.href = mailtoURL; // Mengarahkan ke klien email
+            }, 1000);
+        }, 1000);
+    }
+    
+    // Hamburger menu toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link (for mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

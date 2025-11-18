@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kel 14 - Caffe Waria</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* GLOBAL */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: url('../image/suasana2.png') center/cover no-repeat fixed;
+      color: #fff;
+      backdrop-filter: blur(3px);
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      background: rgba(0,0,0,0.45);
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+    }
+
+    header h1 {
+      font-size: 42px;
+      text-shadow: 0 0 10px #000;
+    }
+
+    /* NAVIGATION */
+    /* NAVBAR */
+    .navbar {
+      width: 100%;
+      padding: 15px 30px;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    }
+    
+    .nav-logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffdd9e;
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-logo i {
+      margin-right: 10px;
+      font-size: 28px;
+    }
+    
+    .nav-links {
+      display: flex;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      margin-left: 25px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: #ffdd9e;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+    
+    .nav-links a.active {
+      color: #ffdd9e;
+    }
+    
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      cursor: pointer;
+    }
+    
+    .hamburger span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px auto;
+      background-color: #ffdd9e;
+      transition: all 0.3s ease-in-out;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    /* MENU SECTION */
+    .menu-section {
+      padding: 40px 20px;
+    }
+
+    .menu-section h2 {
+      font-size: 30px;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #ffeac2;
+      text-shadow: 0 0 10px #000;
+    }
+
+    /* MENU CARD GRID */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      padding: 0 10px;
+    }
+
+    .menu-card {
+      background: rgba(0,0,0,0.55);
+      border-radius: 15px;
+      padding: 18px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      transition: 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .menu-card img {
+      width: 85%;        /* FIX: gambar tidak terlalu besar */
+      max-height: 150px; /* FIX: biar proporsional */
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .menu-card h3 {
+      color: #ffd79a;
+      margin-bottom: 6px;
+    }
+
+    .harga {
+      color: #ffcc7a;
+      font-size: 17px;
+      margin: 8px 0 12px;
+      font-weight: bold;
+    }
+
+    /* INPUT JUMLAH */
+    .menu-card input[type='number'] {
+      width: 65px;
+      padding: 5px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.9);
+      font-size: 15px;
+      text-align: center;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 22px;
+      background: rgba(0,0,0,0.6);
+      margin-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .checkout-box {
+      display: flex;
+      justify-content: center;
+      margin: 40px 0;
+    }
+
+    .checkout-btn {
+      background: linear-gradient(135deg, #ff7a7a, #ff3d3d);
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0px 6px 15px rgba(255, 70, 70, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 8px 20px rgba(255, 50, 50, 0.4);
+      background: linear-gradient(135deg, #ff4b4b, #ff1f1f);
+    }
+
+    .checkout-btn:active {
+      transform: scale(0.97);
+    }
+    
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+      
+      .nav-logo {
+        font-size: 20px;
+      }
+      
+      .nav-logo i {
+        font-size: 24px;
+      }
+      
+      .hamburger {
+        display: block;
+      }
+      
+      .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: rgba(0,0,0,0.9);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 20px 0;
+        z-index: 98;
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .nav-links a {
+        margin: 15px 0;
+        font-size: 18px;
+      }
+      
+      .nav-links a:after {
+        display: none;
+      }
+      
+      .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+      }
+      
+      header h1 {
+        font-size: 32px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .checkout-btn {
+        padding: 12px 25px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Caffe Waria</h1>
+    <p>Makan enak, harga bersahabat.</p>
+  </header>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <i class="fas fa-coffee"></i>
+      Caffe Waria
+    </div>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#makanan" class="active">Makanan</a>
+      <a href="#minuman">Minuman</a>
+      <a href="order.html">Pesan Online</a>
+      <a href="kontak.html">Kontak & Feedback</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="sapaan"></section>
+  
+    <!-- MAKANAN -->
+    <section id="makanan" class="menu-section">
+      <h2>Makanan</h2>
+      <div class="menu-grid">
+  
+        <div class="menu-card">
+          <img src="../image/kentang.png" alt="Kentang">
+          <h3>French Fries</h3>
+          <p class="harga">Rp 90.000</p>
+          <input type="number" min="1" max="15" placeholder="0">
+        </div>
+  
+        <div class="menu-card">
+          <img src="../image/karage.png" alt="Karage">
+          <h3>Chicken Karage</h3>
+          <p class="harga">Rp 75.000</p>
+          <input type="number" min="1" max="15" placeholder="0">
+        </div>
+  
+        <div class="menu-card">
+          <img src="../image/katsu.png" alt="Katsu">
+          <h3>Chicken Katsu</h3>
+          <p class="harga">Rp 150.000</p>
+          <input type="number" min="1" max="15" placeholder="0">
+        </div>
+        
+      </div>
+    </section>
+  
+    <!-- MINUMAN -->
+    <section id="minuman" class="menu-section">
+      <h2>Minuman</h2>
+      <div class="menu-grid">
+  
+        <div class="menu-card">
+          <img src="../image/latte.png" alt="Latte">
+          <h3>Latte</h3>
+          <p class="harga">Rp 35.000</p>
+          <input type="number" min="1" max="15" placeholder="0">
+        </div>
+  
+        <div class="menu-card">
+          <img src="../image/CINOO.png" alt="Cappuccino">
+          <h3>Cappuccino</h3>
+          <p class="harga">Rp 40.000</p>
+          <input type="number" min="1" max="15" placeholder="0">
+        </div>
+  
+        <div class="menu-card">
+          <img src="../image/milkkcok.png" alt="Milkshake">
+          <h3>Milkshake</h3>
+          <p class="harga">Rp 30.000</p>
+          <input type="number" min="1" max="15" placeholder="0">
+        </div>
+  
+      </div>
+    </section>
+  
+    <!-- TOMBOL LANJUT PEMBAYARAN -->
+    <div class="checkout-box">
+      <button class="checkout-btn" onclick="lanjutPembayaran()">
+        Lanjutkan Pembayaran
+      </button>
+    </div>
+  
+  </main>
+  
+
+<footer>
+  <p>© 2025 Caffe Waria</p>
+</footer>
+
+<!-- ================================ -->
+<!--   SCRIPT TARO DI SINI YA BRO 😎   -->
+<!-- ================================ -->
+<script>
+function lanjutPembayaran() {
+  const cards = document.querySelectorAll(".menu-card");
+  let pesanan = [];
+
+  cards.forEach(card => {
+    const nama = card.querySelector("h3").innerText;
+    const harga = card.querySelector(".harga").innerText.replace("Rp ", "").replace(".", "");
+    const jumlah = card.querySelector("input").value;
+
+    if (jumlah > 0) {
+      pesanan.push({
+        nama: nama,
+        harga: parseInt(harga),
+        jumlah: parseInt(jumlah),
+        subtotal: parseInt(harga) * parseInt(jumlah)
+      });
+    }
+  });
+
+  if (pesanan.length === 0) {
+    alert("Anda belum memilih apapun.");
+    return;
+  }
+
+  localStorage.setItem("pesananUser", JSON.stringify(pesanan));
+  window.location.href = "order.html";
+}
+
+// Menambahkan event listener untuk navigasi aktif
+document.addEventListener('DOMContentLoaded', function() {
+  const navLinks = document.querySelectorAll('.nav-links a');
+  
+  navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      // Hapus kelas active dari semua link
+      navLinks.forEach(l => l.classList.remove('active'));
+      // Tambahkan kelas active ke link yang diklik
+      this.classList.add('active');
+    });
+  });
+  
+  // Hamburger menu toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navLinksContainer = document.querySelector('.nav-links');
+  
+  hamburger.addEventListener('click', function() {
+    hamburger.classList.toggle('active');
+    navLinksContainer.classList.toggle('active');
+  });
+  
+  // Close menu when clicking on a link (for mobile)
+  navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      hamburger.classList.remove('active');
+      navLinksContainer.classList.remove('active');
+    });
+  });
+});
+</script>
+
+</body>
+</html>

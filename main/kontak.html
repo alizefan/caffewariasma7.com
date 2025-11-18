@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak - Caffe Waria</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/kontak.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      background: url('../image/suasana2.png') center/cover no-repeat fixed;
+      color: #fff;
+      backdrop-filter: blur(3px);
+      min-height: 100vh;
+    }
+    
+    /* NAVBAR */
+    .navbar {
+      width: 100%;
+      padding: 15px 30px;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    }
+    
+    .nav-logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffdd9e;
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-logo i {
+      margin-right: 10px;
+      font-size: 28px;
+    }
+    
+    .nav-links {
+      display: flex;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      margin-left: 25px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: #ffdd9e;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+    
+    .nav-links a.active {
+      color: #ffdd9e;
+    }
+    
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      cursor: pointer;
+    }
+    
+    .hamburger span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px auto;
+      background-color: #ffdd9e;
+      transition: all 0.3s ease-in-out;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    /* MAIN CONTENT */
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    h2 {
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 30px;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .kontak-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    
+    .kontak-box {
+      background: rgba(0,0,0,0.55);
+      border-radius: 15px;
+      padding: 30px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .kontak-box h3 {
+      color: #ffd79a;
+      margin-bottom: 25px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .kontak-box h3 i {
+      margin-right: 10px;
+      font-size: 28px;
+    }
+    
+    .kontak-info {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex-grow: 1;
+    }
+    
+    .kontak-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+    }
+    
+    .kontak-item:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+    
+    .kontak-item i {
+      font-size: 20px;
+      margin-right: 15px;
+      color: #ffcc7a;
+      width: 25px;
+      text-align: center;
+    }
+    
+    .kontak-item a {
+      color: #ffcc7a;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .kontak-item a:hover {
+      color: #ffd79a;
+      text-decoration: underline;
+    }
+    
+    .kontak-map {
+      background: rgba(0,0,0,0.55);
+      border-radius: 15px;
+      padding: 30px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .kontak-map h3 {
+      color: #ffd79a;
+      margin-bottom: 20px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .kontak-map h3 i {
+      margin-right: 10px;
+      font-size: 28px;
+    }
+    
+    .map-container {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .map-info {
+      margin-top: 15px;
+      text-align: center;
+      color: #ffcc7a;
+      font-size: 14px;
+    }
+    
+    /* FEEDBACK SECTION */
+    .feedback-section {
+      background: rgba(0,0,0,0.55);
+      border-radius: 15px;
+      padding: 30px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      margin-bottom: 40px;
+    }
+    
+    .feedback-section h3 {
+      color: #ffd79a;
+      margin-bottom: 25px;
+      font-size: 24px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .feedback-section h3 i {
+      margin-right: 10px;
+      font-size: 28px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      color: #ffeac2;
+      margin-bottom: 8px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none;
+      background: rgba(255,255,255,0.15);
+      border-color: #ffdd9e;
+    }
+    
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .form-group select option {
+      background: #333;
+      color: #fff;
+    }
+    
+    .rating-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .rating-star {
+      font-size: 24px;
+      color: #ffcc7a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .rating-star:hover {
+      transform: scale(1.1);
+    }
+    
+    .rating-star.active {
+      color: #ffd700;
+    }
+    
+    .submit-btn {
+      background: linear-gradient(135deg, #ff7a7a, #ff3d3d);
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(255, 61, 61, 0.3);
+      transition: all 0.3s ease;
+      display: block;
+      margin: 20px auto 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .submit-btn:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255, 61, 61, 0.4);
+    }
+    
+    .submit-btn:hover:before {
+      left: 100%;
+    }
+    
+    .submit-btn:active {
+      transform: translateY(-1px);
+    }
+    
+    /* NOTIFICATION */
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: white;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      z-index: 1000;
+      display: none;
+      opacity: 0;
+      transition: all 0.5s ease;
+      transform: translateY(-20px);
+    }
+    
+    .notification.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .notification.error {
+      background: linear-gradient(135deg, #f44336, #d32f2f);
+    }
+    
+    /* LOADING */
+    .loading {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .loading-spinner {
+      border: 5px solid rgba(255,255,255,0.3);
+      border-top: 5px solid #ffdd9e;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 22px;
+      background: rgba(0,0,0,0.6);
+      margin-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+      
+      .nav-logo {
+        font-size: 20px;
+      }
+      
+      .nav-logo i {
+        font-size: 24px;
+      }
+      
+      .hamburger {
+        display: block;
+      }
+      
+      .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: rgba(0,0,0,0.9);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 20px 0;
+        z-index: 98;
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .nav-links a {
+        margin: 15px 0;
+        font-size: 18px;
+      }
+      
+      .nav-links a:after {
+        display: none;
+      }
+      
+      .kontak-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .kontak-box, .kontak-map {
+        padding: 20px;
+      }
+      
+      .map-container {
+        height: 250px;
+      }
+      
+      h2 {
+        font-size: 28px;
+      }
+      
+      .kontak-item {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+      }
+      
+      .kontak-item i {
+        margin-bottom: 5px;
+        margin-right: 0;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      main {
+        padding: 20px 15px;
+      }
+      
+      .kontak-box, .kontak-map, .feedback-section {
+        padding: 15px;
+      }
+      
+      h2 {
+        font-size: 24px;
+      }
+      
+      .kontak-box h3, .kontak-map h3, .feedback-section h3 {
+        font-size: 20px;
+      }
+      
+      .map-container {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">
+    <i class="fas fa-coffee"></i>
+    Caffe Waria
+  </div>
+  <div class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="nav-links">
+    <a href="kel14.html#makanan">Makanan</a>
+    <a href="kel14.html#minuman">Minuman</a>
+    <a href="order.html">Pesan Online</a>
+    <a href="kontak.html" class="active">Kontak & Feedback</a>
+  </div>
+</nav>
+
+<!-- Notifikasi untuk feedback -->
+<div id="notification" class="notification"></div>
+
+<!-- Loading indicator -->
+<div id="loading" class="loading">
+  <div class="loading-spinner"></div>
+</div>
+
+<main>
+  <section id="kontak" class="fade-in">
+    <h2>Hubungi Kami</h2>
+
+    <div class="kontak-wrapper">
+      <div class="kontak-box">
+        <h3><i class="fas fa-user-tie"></i> Hubungi CEO</h3>
+        <div class="kontak-info">
+          <div class="kontak-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong>Alamat:</strong> PIK 2, Jakarta Utara, Indonesia
+            </div>
+          </div>
+          
+          <div class="kontak-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <a href="mailto:alphard.tertia@gmail.com">alphard.tertia@gmail.com</a>
+            </div>
+          </div>
+          
+          <div class="kontak-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <a href="mailto:labibzaltan@gmail.com">labibzaltan@gmail.com</a>
+            </div>
+          </div>
+          
+          <div class="kontak-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <a href="mailto:mdhafinfebrian@gmail.com">mdhafinfebrian@gmail.com</a>
+            </div>
+          </div>
+          
+          <div class="kontak-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <a href="mailto:rezkyilham77@gmail.com">rezkyilham77@gmail.com</a>
+            </div>
+          </div>
+          
+          <div class="kontak-item">
+            <i class="fab fa-instagram"></i>
+            <div>
+              <a href="https://instagram.com/caffe_Waria4" target="_blank">@caffe_Waria4</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kontak-map">
+        <h3><i class="fas fa-map-marked-alt"></i> Lokasi Kami</h3>
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3698.6638154221328!2d106.74174144119445!3d-6.092682978196803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMDUnMzMuNyJTIDEwNsKwNDQnNDcuOCJF!5e1!3m2!1sen!2sid!4v1762955968689!5m2!1sen!2sid"
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <p class="map-info">Kunjungi kafe kami untuk pengalaman yang lebih baik</p>
+      </div>
+    </div>
+    
+    <!-- FEEDBACK SECTION -->
+    <div class="feedback-section">
+      <h3><i class="fas fa-comment-dots"></i> Berikan Feedback Anda</h3>
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" name="nama" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="tipe">Tipe Feedback</label>
+          <select id="tipe" name="tipe" required>
+            <option value="">-- Pilih Tipe Feedback --</option>
+            <option value="saran">Saran</option>
+            <option value="keluhan">Keluhan</option>
+            <option value="pujian">Pujian</option>
+            <option value="pertanyaan">Pertanyaan</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="rating-group">
+            <i class="fas fa-star rating-star" data-rating="1"></i>
+            <i class="fas fa-star rating-star" data-rating="2"></i>
+            <i class="fas fa-star rating-star" data-rating="3"></i>
+            <i class="fas fa-star rating-star" data-rating="4"></i>
+            <i class="fas fa-star rating-star" data-rating="5"></i>
+          </div>
+          <input type="hidden" id="rating" name="rating" value="0">
+        </div>
+        
+        <div class="form-group">
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" name="pesan" placeholder="Tuliskan feedback Anda di sini..." required></textarea>
+        </div>
+        
+        <button type="button" class="submit-btn" onclick="kirimFeedback()">
+          <i class="fas fa-paper-plane"></i> Kirim Feedback
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Caffe Waria </p>
+</footer>
+
+<script>
+    // Ambil nama user dari localStorage
+    const namaUser = localStorage.getItem("namaPengguna");
+    if (namaUser) {
+        document.getElementById("nama").value = namaUser;
+    }
+    
+    // Rating system
+    const ratingStars = document.querySelectorAll('.rating-star');
+    const ratingInput = document.getElementById('rating');
+    let currentRating = 0;
+    
+    ratingStars.forEach(star => {
+        star.addEventListener('click', function() {
+            currentRating = parseInt(this.getAttribute('data-rating'));
+            ratingInput.value = currentRating;
+            updateStars();
+        });
+        
+        star.addEventListener('mouseenter', function() {
+            const hoverRating = parseInt(this.getAttribute('data-rating'));
+            highlightStars(hoverRating);
+        });
+    });
+    
+    document.querySelector('.rating-group').addEventListener('mouseleave', function() {
+        updateStars();
+    });
+    
+    function updateStars() {
+        highlightStars(currentRating);
+    }
+    
+    function highlightStars(rating) {
+        ratingStars.forEach((star, index) => {
+            if (index < rating) {
+                star.classList.add('active');
+            } else {
+                star.classList.remove('active');
+            }
+        });
+    }
+    
+    // Fungsi untuk menampilkan notifikasi
+    function showNotification(message, isError = false) {
+        const notification = document.getElementById('notification');
+        notification.textContent = message;
+        notification.className = isError ? 'notification error show' : 'notification show';
+        
+        setTimeout(() => {
+            notification.className = 'notification';
+        }, 5000);
+    }
+    
+    // Fungsi untuk menampilkan/menyembunyikan loading
+    function toggleLoading(show) {
+        document.getElementById('loading').style.display = show ? 'flex' : 'none';
+    }
+    
+    // Fungsi untuk menyimpan feedback ke localStorage
+    function saveFeedbackToLocalStorage(feedbackData) {
+        const feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+        feedbacks.push({
+            ...feedbackData,
+            timestamp: new Date().toISOString()
+        });
+        localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+    }
+    
+    function kirimFeedback() {
+        const nama = document.getElementById("nama").value;
+        const email = document.getElementById("email").value;
+        const tipe = document.getElementById("tipe").value;
+        const rating = document.getElementById("rating").value;
+        const pesan = document.getElementById("pesan").value;
+        
+        // Validasi input
+        if (!nama || !email || !tipe || rating === "0" || !pesan) {
+            showNotification("Harap lengkapi semua field dan berikan rating.", true);
+            return;
+        }
+        
+        // Tampilkan loading
+        toggleLoading(true);
+        
+        // Simpan data feedback
+        const feedbackData = {
+            nama: nama,
+            email: email,
+            tipe: tipe,
+            rating: rating,
+            pesan: pesan
+        };
+        
+        // Simpan ke localStorage
+        saveFeedbackToLocalStorage(feedbackData);
+        
+        // --- Persiapan Pesan Email (mailto:) ---
+        // Ganti 'alamat_email_anda@example.com' dengan email Caffe Waria yang valid
+        const targetEmail = 'mdhafinfebrian@gmail.com';
+        const subject = encodeURIComponent(`FEEDBACK BARU: ${tipe.toUpperCase()} dari ${nama} - Rating ${rating}/5`);
+        
+        let bodyText = `Halo Tim Caffe Waria,\n\nAnda menerima feedback baru dari pelanggan:\n\n`;
+        bodyText += `========================================\n`;
+        bodyText += `DETAIL FEEDBACK\n`;
+        bodyText += `========================================\n`;
+        bodyText += `Nama: ${nama}\n`;
+        bodyText += `Email: ${email}\n`;
+        bodyText += `Tipe Feedback: ${tipe.toUpperCase()}\n`;
+        bodyText += `Rating: ${rating}/5\n`;
+        bodyText += `Tanggal: ${new Date().toLocaleString('id-ID')}\n\n`;
+        bodyText += `PESAN:\n`;
+        bodyText += `----------------------------------------\n`;
+        bodyText += `${pesan}\n\n`;
+        bodyText += `========================================\n`;
+        bodyText += `Mohon segera tanggapi feedback ini.\n`;
+        bodyText += `Terima kasih!`;
+        
+        // Mengubah body email menjadi format URL-encoded
+        const encodedBody = encodeURIComponent(bodyText);
+        
+        // Membuat tautan Mailto
+        const mailtoURL = `mailto:${targetEmail}?subject=${subject}&body=${encodedBody}`;
+        
+        // Sembunyikan loading
+        setTimeout(() => {
+            toggleLoading(false);
+            
+            // Memberikan notifikasi dan mengarahkan ke klien email
+            showNotification(`Feedback Anda telah terkirim. Terima kasih atas masukan Anda, ${nama}! 😊`);
+            
+            // Reset form
+            document.getElementById("feedbackForm").reset();
+            currentRating = 0;
+            updateStars();
+            
+            // Tambahkan delay untuk memberi waktu membaca notifikasi
+            setTimeout(() => {
+                window.location.href = mailtoURL; // Mengarahkan ke klien email
+            }, 1000);
+        }, 1000);
+    }
+    
+    // Hamburger menu toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link (for mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
